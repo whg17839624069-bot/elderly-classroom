@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南京课堂 - 老年人课堂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; font-size: 18px; line-height: 1.8; color: #333; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%); color: white; padding: 20px 0; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; }
+        .back-btn { color: white; text-decoration: none; font-size: 18px; padding: 10px 20px; border: 2px solid white; border-radius: 5px; }
+        .city-header { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; text-align: center; }
+        .city-title { font-size: 42px; color: #8e44ad; margin-bottom: 15px; }
+        .city-intro { font-size: 18px; color: #666; max-width: 800px; margin: 0 auto; }
+        .stats { display: flex; justify-content: center; gap: 50px; margin-top: 30px; }
+        .stat-item { text-align: center; }
+        .stat-number { font-size: 36px; font-weight: bold; color: #8e44ad; }
+        .stat-label { color: #666; font-size: 16px; }
+        .section { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; }
+        .section h2 { font-size: 28px; color: #8e44ad; margin-bottom: 25px; border-left: 4px solid #9b59b6; padding-left: 15px; }
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .course-card { border: 1px solid #eee; border-radius: 8px; overflow: hidden; }
+        .course-card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .course-img { height: 150px; background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+        .course-info { padding: 20px; }
+        .course-info h3 { font-size: 20px; margin-bottom: 10px; }
+        .course-info p { color: #666; font-size: 14px; margin-bottom: 10px; }
+        .btn { display: inline-block; background: #8e44ad; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; }
+        footer { background: #8e44ad; color: white; padding: 30px 0; margin-top: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="city-header">
+            <h1 class="city-title">🏛️ 南京课堂</h1>
+            <p class="city-intro">南京老年人课堂依托六朝古都文化底蕴，为南京老年人提供富有历史韵味的在线学习服务。金陵文化、民国历史、秦淮风月、云锦艺术等特色课程。</p>
+            <div class="stats">
+                <div class="stat-item"><div class="stat-number">48</div><div class="stat-label">精品课程</div></div>
+                <div class="stat-item"><div class="stat-number">10,567</div><div class="stat-label">注册学员</div></div>
+                <div class="stat-item"><div class="stat-number">24</div><div class="stat-label">优秀教师</div></div>
+                <div class="stat-item"><div class="stat-number">128</div><div class="stat-label">线下活动</div></div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🎓 南京特色课程</h2>
+            <div class="course-grid">
+                <div class="course-card"><div class="course-img">🏛️</div><div class="course-info"><h3>金陵文化</h3><p>六朝古都的历史与文化</p><a href="#" class="btn">学习</a></div></div>
+                <div class="course-card"><div class="course-img">🎭</div><div class="course-info"><h3>昆曲艺术</h3><p>百戏之祖的魅力</p><a href="#" class="btn">学习</a></div></div>
+                <div class="course-card"><div class="course-img">🧵</div><div class="course-info"><h3>云锦工艺</h3><p>中华织锦瑰宝</p><a href="#" class="btn">学习</a></div></div>
+                <div class="course-card"><div class="course-img">🍜</div><div class="course-info"><h3>秦淮美食</h3><p>金陵风味小吃</p><a href="#" class="btn">学习</a></div></div>
+            </div>
+        </div>
+    </main>
+    <footer><p>© 2026 南京老年人课堂 | 让学习伴随晚年</p></footer>
+</body>
+</html>

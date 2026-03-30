@@ -1,0 +1,27 @@
+# Cloudflare Pages Redirects
+
+# 域名重定向（如果配置自定义域名）
+# www.elderly-classroom.com/* https://elderly-classroom.com/$1 301
+
+# 常用重定向
+/home / 301
+/course /courses.html 301
+/volunteers /volunteer.html 301
+/faq /help.html 301
+
+# 城市频道重定向
+/beijing /city-beijing.html 301
+/shanghai /city-shanghai.html 301
+/guangzhou /city-guangzhou.html 301
+/shenzhen /city-shenzhen.html 301
+/chengdu /city-chengdu.html 301
+/hangzhou /city-hangzhou.html 301
+/nanjing /city-nanjing.html 301
+/wuhan /city-wuhan.html 301
+/xian /city-xian.html 301
+/chongqing /city-chongqing.html 301
+/tianjin /city-tianjin.html 301
+/suzhou /city-suzhou.html 301
+
+# 404处理
+/* /404.html 404

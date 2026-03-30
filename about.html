@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 老年人课堂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部 */
+        header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            color: white;
+            padding: 20px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: 2px solid white;
+            border-radius: 5px;
+        }
+        
+        /* 内容区 */
+        .section {
+            background: white;
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            font-size: 28px;
+            color: #2c5530;
+            margin-bottom: 25px;
+            border-left: 4px solid #4a7c59;
+            padding-left: 15px;
+        }
+        
+        /* 介绍卡片 */
+        .intro-card {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .intro-card h1 {
+            font-size: 36px;
+            color: #2c5530;
+            margin-bottom: 20px;
+        }
+        
+        .intro-card p {
+            font-size: 18px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        
+        /* 使命愿景 */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .mission-item {
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .mission-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .mission-item h3 {
+            font-size: 22px;
+            color: #2c5530;
+            margin-bottom: 10px;
+        }
+        
+        .mission-item p {
+            color: #666;
+        }
+        
+        /* 团队介绍 */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #4a7c59 0%, #2c5530 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+        
+        .team-member h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .team-member .role {
+            color: #4a7c59;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .team-member p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #4a7c59;
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 20px 0 20px 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            background: #4a7c59;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #4a7c59;
+        }
+        
+        .timeline-date {
+            font-size: 14px;
+            color: #4a7c59;
+            font-weight: bold;
+        }
+        
+        .timeline-content h4 {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        
+        .timeline-content p {
+            color: #666;
+        }
+        
+        /* 合作伙伴 */
+        .partners {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .partner {
+            padding: 20px 30px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        /* 联系方式 */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .contact-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item p {
+            color: #666;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: #2c5530;
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <!-- 项目介绍 -->
+        <div class="section">
+            <div class="intro-card">
+                <h1>🦉 关于老年人课堂</h1>
+                <p>
+                    老年人课堂是一个面向全国老年人的公益在线学习平台。
+                    我们致力于为老年人提供免费、专业、友好的在线课程服务，
+                    让每一位老年人都能享受到学习的乐趣，丰富晚年生活。
+                </p>
+                <p>
+                    我们的使命是"让学习伴随晚年"，愿景是成为全国最大的老年人在线学习平台，
+                    价值观是"关爱、尊重、专业、创新"。
+                </p>
+            </div>
+        </div>
+        
+        <!-- 使命愿景 -->
+        <div class="section">
+            <h2>🎯 使命愿景</h2>
+            <div class="mission-grid">
+                <div class="mission-item">
+                    <div class="mission-icon">🎯</div>
+                    <h3>使命</h3>
+                    <p>让学习伴随晚年，为每一位老年人提供优质的学习机会</p>
+                </div>
+                <div class="mission-item">
+                    <div class="mission-icon">🔭</div>
+                    <h3>愿景</h3>
+                    <p>成为全国最大的老年人在线学习平台，覆盖全国所有城市</p>
+                </div>
+                <div class="mission-item">
+                    <div class="mission-icon">💎</div>
+                    <h3>价值观</h3>
+                    <p>关爱、尊重、专业、创新</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 发展历程 -->
+        <div class="section">
+            <h2>📅 发展历程</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2026年3月</div>
+                    <div class="timeline-content">
+                        <h4>项目启动</h4>
+                        <p>老年人课堂项目正式启动，开始网站建设</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2026年4月</div>
+                    <div class="timeline-content">
+                        <h4>首批城市上线</h4>
+                        <p>北京、上海、广州、深圳四大城市频道正式上线</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2026年6月</div>
+                    <div class="timeline-content">
+                        <h4>课程体系完善</h4>
+                        <p>上线100+精品课程，涵盖5大类别</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2026年12月</div>
+                    <div class="timeline-content">
+                        <h4>全国覆盖</h4>
+                        <p>覆盖全国50+城市，注册学员超过10万人</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 核心团队 -->
+        <div class="section">
+            <h2>👥 核心团队</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-avatar">👨</div>
+                    <h4>王 言</h4>
+                    <div class="role">项目负责人</div>
+                    <p>负责项目整体规划和运营管理</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">👩</div>
+                    <h4>媛 鸢</h4>
+                    <div class="role">AI助手</div>
+                    <p>负责内容生成和用户服务</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">👨</div>
+                    <h4>李老师</h4>
+                    <div class="role">内容总监</div>
+                    <p>负责课程内容和教师管理</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">👩</div>
+                    <h4>张老师</h4>
+                    <div class="role">技术总监</div>
+                    <p>负责网站开发和维护</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 合作伙伴 -->
+        <div class="section">
+            <h2>🤝 合作伙伴</h2>
+            <div class="partners">
+                <div class="partner">Cloudflare</div>
+                <div class="partner">GitHub</div>
+                <div class="partner">各城市社区中心</div>
+                <div class="partner">老年大学</div>
+                <div class="partner">养老机构</div>
+            </div>
+        </div>
+        
+        <!-- 联系方式 -->
+        <div class="section">
+            <h2>📞 联系我们</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <h4>邮箱</h4>
+                    <p>contact@elderly-classroom.com</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <h4>电话</h4>
+                    <p>400-XXX-XXXX</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <h4>微信</h4>
+                    <p>搜索"老年人课堂"</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <h4>网站</h4>
+                    <p>www.elderly-classroom.com</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>© 2026 老年人课堂 | 让学习伴随晚年</p>
+    </footer>
+</body>
+</html>

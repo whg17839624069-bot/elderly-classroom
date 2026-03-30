@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能养老 - 老年人课堂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; font-size: 18px; line-height: 1.8; color: #333; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #00a8e8 0%, #00d4ff 100%); color: white; padding: 20px 0; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; }
+        .back-btn { color: white; text-decoration: none; font-size: 18px; padding: 10px 20px; border: 2px solid white; border-radius: 5px; }
+        
+        .page-header { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; text-align: center; }
+        .page-header h1 { font-size: 36px; color: #00a8e8; margin-bottom: 15px; }
+        .page-header p { font-size: 18px; color: #666; }
+        
+        .section { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; }
+        .section h2 { font-size: 28px; color: #00a8e8; margin-bottom: 25px; border-left: 4px solid #00d4ff; padding-left: 15px; }
+        
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .tech-card { border: 1px solid #eee; border-radius: 10px; overflow: hidden; transition: all 0.3s; }
+        .tech-card:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .tech-icon { height: 100px; display: flex; align-items: center; justify-content: center; font-size: 48px; background: linear-gradient(135deg, #00a8e8 0%, #00d4ff 100%); color: white; }
+        .tech-info { padding: 20px; }
+        .tech-info h3 { font-size: 20px; margin-bottom: 10px; color: #333; }
+        .tech-info p { color: #666; font-size: 14px; margin-bottom: 10px; }
+        .tech-features { list-style: none; padding: 0; margin: 15px 0; }
+        .tech-features li { padding: 5px 0; color: #666; font-size: 14px; display: flex; align-items: center; }
+        .tech-features li::before { content: '✓'; color: #00a8e8; margin-right: 8px; font-weight: bold; }
+        .btn { display: inline-block; background: #00a8e8; color: white; padding: 10px 25px; border-radius: 5px; text-decoration: none; font-size: 16px; }
+        .btn:hover { background: #0077b6; }
+        
+        .feature-highlight { background: #e3f8ff; border-radius: 10px; padding: 30px; margin: 20px 0; }
+        .feature-highlight h3 { color: #00a8e8; margin-bottom: 15px; font-size: 22px; }
+        .feature-highlight ul { margin-left: 20px; }
+        .feature-highlight li { margin: 8px 0; color: #555; }
+        
+        .device-comparison { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .device-comparison th, .device-comparison td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .device-comparison th { background: #00a8e8; color: white; }
+        .device-comparison tr:hover { background: #f5f5f5; }
+        
+        .app-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .app-item { background: #f9f9f9; padding: 20px; border-radius: 10px; text-align: center; }
+        .app-item h4 { color: #333; margin: 10px 0; }
+        .app-item p { color: #666; font-size: 14px; }
+        
+        footer { background: #00a8e8; color: white; padding: 30px 0; margin-top: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="page-header">
+            <h1>🤖 智能养老</h1>
+            <p>科技赋能养老，智慧伴您晚年 | 学习使用智能设备，享受科技便利</p>
+        </div>
+        
+        <!-- 智能设备介绍 -->
+        <div class="section">
+            <h2>📱 智能设备入门</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">📱</div>
+                    <div class="tech-info">
+                        <h3>智能手机</h3>
+                        <p>学会使用智能手机的基本功能</p>
+                        <ul class="tech-features">
+                            <li>打电话、发短信</li>
+                            <li>微信视频通话</li>
+                            <li>拍照分享</li>
+                            <li>网上购物</li>
+                        </ul>
+                        <a href="smartphone-tutorial.html" class="btn">详细教程</a>
+                    </div>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">⌚</div>
+                    <div class="tech-info">
+                        <h3>智能手表</h3>
+                        <p>健康监测，安全守护</p>
+                        <ul class="tech-features">
+                            <li>心率血压监测</li>
+                            <li>计步睡眠追踪</li>
+                            <li>紧急呼叫功能</li>
+                            <li>定位防走失</li>
+                        </ul>
+                        <a href="course.html" class="btn">开始学习</a>
+                    </div>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">🔊</div>
+                    <div class="tech-info">
+                        <h3>智能音箱</h3>
+                        <p>语音控制，智慧生活</p>
+                        <ul class="tech-features">
+                            <li>语音播放音乐</li>
+                            <li>查询天气新闻</li>
+                            <li>设置提醒闹钟</li>
+                            <li>控制智能家居</li>
+                        </ul>
+                        <a href="course.html" class="btn">开始学习</a>
+                    </div>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">🏠</div>
+                    <div class="tech-info">
+                        <h3>智能家居</h3>
+                        <p>让家更智能、更安全</p>
+                        <ul class="tech-features">
+                            <li>智能灯光控制</li>
+                            <li>智能门锁</li>
+                            <li>安全监控系统</li>
+                            <li>环境监测</li>
+                        </ul>
+                        <a href="course.html" class="btn">开始学习</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 健康监测设备 -->
+        <div class="section">
+            <h2>💓 健康监测设备</h2>
+            <div class="feature-highlight">
+                <h3>常用健康监测设备对比</h3>
+                <table class="device-comparison">
+                    <tr>
+                        <th>设备类型</th>
+                        <th>主要功能</th>
+                        <th>适合人群</th>
+                        <th>价格区间</th>
+                    </tr>
+                    <tr>
+                        <td>智能手环</td>
+                        <td>计步、心率、睡眠监测</td>
+                        <td>所有老年人</td>
+                        <td>¥100-500</td>
+                    </tr>
+                    <tr>
+                        <td>智能手表</td>
+                        <td>健康监测、通话、GPS</td>
+                        <td>需要安全监护的老人</td>
+                        <td>¥500-2000</td>
+                    </tr>
+                    <tr>
+                        <td>血压计</td>
+                        <td>血压、心率测量</td>
+                        <td>高血压患者</td>
+                        <td>¥100-500</td>
+                    </tr>
+                    <tr>
+                        <td>血糖仪</td>
+                        <td>血糖监测</td>
+                        <td>糖尿病患者</td>
+                        <td>¥100-300</td>
+                    </tr>
+                    <tr>
+                        <td>血氧仪</td>
+                        <td>血氧饱和度监测</td>
+                        <td>呼吸疾病患者</td>
+                        <td>¥50-200</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 常用APP推荐 -->
+        <div class="section">
+            <h2>📲 适老APP推荐</h2>
+            <div class="app-list">
+                <div class="app-item">
+                    <div style="font-size:36px;">💬</div>
+                    <h4>微信</h4>
+                    <p>视频通话、聊天</p>
+                </div>
+                <div class="app-item">
+                    <div style="font-size:36px;">🛒</div>
+                    <h4>淘宝/京东</h4>
+                    <p>网上购物</p>
+                </div>
+                <div class="app-item">
+                    <div style="font-size:36px;">🏥</div>
+                    <h4>健康宝</h4>
+                    <p>健康档案管理</p>
+                </div>
+                <div class="app-item">
+                    <div style="font-size:36px;">💊</div>
+                    <h4>用药助手</h4>
+                    <p>用药提醒</p>
+                </div>
+                <div class="app-item">
+                    <div style="font-size:36px;">🚌</div>
+                    <h4>高德地图</h4>
+                    <p>出行导航</p>
+                </div>
+                <div class="app-item">
+                    <div style="font-size:36px;">📺</div>
+                    <h4>抖音/快手</h4>
+                    <p>短视频娱乐</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 智慧养老服务 -->
+        <div class="section">
+            <h2>🏥 智慧养老服务</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">🚑</div>
+                    <div class="tech-info">
+                        <h3>在线医疗咨询</h3>
+                        <p>足不出户，医生在线解答</p>
+                        <ul class="tech-features">
+                            <li>视频问诊</li>
+                            <li>在线开药</li>
+                            <li>健康咨询</li>
+                        </ul>
+                        <a href="#" class="btn">了解详情</a>
+                    </div>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">🛎️</div>
+                    <div class="tech-info">
+                        <h3>一键呼叫服务</h3>
+                        <p>紧急情况，一键求助</p>
+                        <ul class="tech-features">
+                            <li>紧急呼叫</li>
+                            <li>家庭医生</li>
+                            <li>上门服务</li>
+                        </ul>
+                        <a href="#" class="btn">了解详情</a>
+                    </div>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">🛒</div>
+                    <div class="tech-info">
+                        <h3>网上购物配送</h3>
+                        <p>生活用品，送货上门</p>
+                        <ul class="tech-features">
+                            <li>超市购物</li>
+                            <li>药品配送</li>
+                            <li>餐饮外卖</li>
+                        </ul>
+                        <a href="#" class="btn">了解详情</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 学习建议 -->
+        <div class="section">
+            <h2>💡 学习建议</h2>
+            <div class="feature-highlight">
+                <h3>如何开始学习智能设备？</h3>
+                <ul>
+                    <li><strong>第一步：</strong>从智能手机开始，学会基本操作</li>
+                    <li><strong>第二步：</strong>学习微信，与家人保持联系</li>
+                    <li><strong>第三步：</strong>尝试健康监测设备，关注自身健康</li>
+                    <li><strong>第四步：</strong>学习智能家居，提升生活便利</li>
+                </ul>
+            </div>
+            <div class="feature-highlight">
+                <h3>遇到问题怎么办？</h3>
+                <ul>
+                    <li>观看我们的视频教程，一步一步学习</li>
+                    <li>请子女或志愿者帮忙指导</li>
+                    <li>参加线下的智能设备培训班</li>
+                    <li>拨打我们的客服热线咨询</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    
+    <footer><p>© 2026 老年人课堂 | 科技让生活更美好</p></footer>
+</body>
+</html>

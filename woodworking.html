@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>木工技能学习 - 老年人课堂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; font-size: 18px; line-height: 1.8; color: #333; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%); color: white; padding: 20px 0; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; }
+        .back-btn { color: white; text-decoration: none; font-size: 18px; padding: 10px 20px; border: 2px solid white; border-radius: 5px; }
+        
+        .page-header { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; text-align: center; }
+        .page-header h1 { font-size: 36px; color: #8B4513; margin-bottom: 15px; }
+        
+        .section { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; }
+        .section h2 { font-size: 28px; color: #8B4513; margin-bottom: 25px; border-left: 4px solid #D2691E; padding-left: 15px; }
+        
+        .intro-box { background: #FFF8DC; border-radius: 10px; padding: 25px; margin: 20px 0; border-left: 4px solid #8B4513; }
+        .intro-box h3 { color: #8B4513; margin-bottom: 15px; }
+        
+        .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .tool-card { border: 2px solid #DEB887; border-radius: 10px; padding: 20px; text-align: center; background: #FAEBD7; }
+        .tool-card h3 { font-size: 20px; color: #8B4513; margin: 10px 0; }
+        .tool-card p { color: #666; font-size: 14px; }
+        .tool-icon { font-size: 48px; }
+        
+        .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .lesson-card { border: 2px solid #eee; border-radius: 10px; overflow: hidden; }
+        .lesson-number { background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%); color: white; padding: 15px; font-weight: bold; }
+        .lesson-content { padding: 20px; }
+        .lesson-content h3 { font-size: 20px; margin-bottom: 10px; }
+        .lesson-content ul { margin-left: 20px; }
+        .lesson-content li { margin: 5px 0; }
+        
+        .project-card { border: 2px solid #DEB887; border-radius: 10px; padding: 25px; margin: 20px 0; background: #FFF8DC; }
+        .project-card h3 { color: #8B4513; font-size: 22px; margin-bottom: 15px; }
+        .project-card .difficulty { display: inline-block; background: #8B4513; color: white; padding: 3px 10px; border-radius: 3px; font-size: 12px; margin-bottom: 10px; }
+        .project-card .difficulty.easy { background: #27ae60; }
+        .project-card .difficulty.medium { background: #f39c12; }
+        .project-card .difficulty.hard { background: #e74c3c; }
+        
+        .safety-box { background: #FFEBEE; border: 2px solid #e74c3c; border-radius: 10px; padding: 25px; margin: 20px 0; }
+        .safety-box h3 { color: #e74c3c; margin-bottom: 15px; }
+        .safety-box ul { margin-left: 20px; }
+        .safety-box li { margin: 8px 0; }
+        
+        .tips-box { background: #E8F5E9; border-radius: 10px; padding: 25px; margin: 20px 0; }
+        .tips-box h3 { color: #27ae60; margin-bottom: 15px; }
+        
+        .btn { display: inline-block; background: #8B4513; color: white; padding: 10px 25px; border-radius: 5px; text-decoration: none; font-size: 16px; }
+        .btn:hover { background: #6B3E0A; }
+        
+        footer { background: #8B4513; color: white; padding: 30px 0; margin-top: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="courses.html" class="back-btn">← 返回课程</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="page-header">
+            <h1>🪵 木工技能学习</h1>
+            <p>传统手艺，动手乐趣 | 木工入门到精通，享受创作的乐趣</p>
+        </div>
+        
+        <!-- 课程介绍 -->
+        <div class="section">
+            <h2>📖 为什么学习木工？</h2>
+            <div class="intro-box">
+                <h3>木工学习的益处</h3>
+                <ul>
+                    <li><strong>锻炼手脑协调</strong>：精细的手工操作，锻炼手部灵活性和大脑协调能力</li>
+                    <li><strong>培养专注力</strong>：专注的创作过程，让人忘却烦恼</li>
+                    <li><strong>成就感满满</strong>：亲手制作实用物品，成就感十足</li>
+                    <li><strong>传承传统工艺</strong>：学习传统木工技艺，传承文化</li>
+                    <li><strong>实用与美观</strong>：制作实用的家居用品，美化生活</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 工具介绍 -->
+        <div class="section">
+            <h2>🔧 基础工具介绍</h2>
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">🔨</div>
+                    <h3>锤子</h3>
+                    <p>基础工具，用于钉钉子和敲击</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🪚</div>
+                    <h3>手锯</h3>
+                    <p>切割木材的基本工具</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">📐</div>
+                    <h3>直尺/卷尺</h3>
+                    <p>测量尺寸，保证精度</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">✏️</div>
+                    <h3>木工铅笔</h3>
+                    <p>在木材上标记线条</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🪛</div>
+                    <h3>螺丝刀</h3>
+                    <p>拧紧或松开螺丝</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🗜️</div>
+                    <h3>夹具</h3>
+                    <p>固定木材，方便操作</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🪥</div>
+                    <h3>刨子</h3>
+                    <p>刨平木材表面</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🔧</div>
+                    <h3>砂纸</h3>
+                    <p>打磨木材表面，使其光滑</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 安全须知 -->
+        <div class="section">
+            <h2>⚠️ 安全须知</h2>
+            <div class="safety-box">
+                <h3>🚨 木工操作安全要点</h3>
+                <ul>
+                    <li><strong>佩戴防护装备</strong>：操作时戴好护目镜和手套</li>
+                    <li><strong>保持工作区域整洁</strong>：避免工具散落造成绊倒</li>
+                    <li><strong>正确使用工具</strong>：按照正确方法使用每种工具</li>
+                    <li><strong>注意锋利工具</strong>：锯子、刨子等锋利工具要小心使用</li>
+                    <li><strong>固定好木材</strong>：切割前确保木材固定稳固</li>
+                    <li><strong>避免疲劳操作</strong>：感到疲劳时及时休息</li>
+                    <li><strong>保持专注</strong>：操作时集中注意力，不要分心</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 课程大纲 -->
+        <div class="section">
+            <h2>📚 课程大纲</h2>
+            <div class="lesson-grid">
+                <div class="lesson-card">
+                    <div class="lesson-number">第1课：认识木材</div>
+                    <div class="lesson-content">
+                        <h3>木材基础知识</h3>
+                        <ul>
+                            <li>常见木材种类介绍</li>
+                            <li>木材的纹理和特性</li>
+                            <li>如何选择合适的木材</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lesson-card">
+                    <div class="lesson-number">第2课：工具使用</div>
+                    <div class="lesson-content">
+                        <h3>基础工具操作</h3>
+                        <ul>
+                            <li>锤子的正确使用方法</li>
+                            <li>手锯的切割技巧</li>
+                            <li>测量和标记方法</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lesson-card">
+                    <div class="lesson-number">第3课：基本技法</div>
+                    <div class="lesson-content">
+                        <h3>木工基本技法</h3>
+                        <ul>
+                            <li>切割技巧</li>
+                            <li>打磨方法</li>
+                            <li>拼接和组装</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lesson-card">
+                    <div class="lesson-number">第4课：简单项目</div>
+                    <div class="lesson-content">
+                        <h3>动手实践</h3>
+                        <ul>
+                            <li>制作简单木盒</li>
+                            <li>制作置物架</li>
+                            <li>制作小板凳</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 入门项目 -->
+        <div class="section">
+            <h2>🛠️ 入门项目推荐</h2>
+            
+            <div class="project-card">
+                <h3>📦 简单木盒</h3>
+                <span class="difficulty easy">简单</span>
+                <p>适合初学者的第一个作品，学习基本的切割和拼接技巧。</p>
+                <p><strong>所需材料：</strong>木板、木胶、小钉子</p>
+                <p><strong>预计时间：</strong>2-3小时</p>
+            </div>
+            
+            <div class="project-card">
+                <h3>📚 书立/置物架</h3>
+                <span class="difficulty easy">简单</span>
+                <p>实用的家居小物件，练习测量和组装技能。</p>
+                <p><strong>所需材料：</strong>木板、螺丝、螺丝刀</p>
+                <p><strong>预计时间：</strong>3-4小时</p>
+            </div>
+            
+            <div class="project-card">
+                <h3>🪑 小板凳</h3>
+                <span class="difficulty medium">中等</span>
+                <p>需要更精确的测量和组装，完成后非常实用。</p>
+                <p><strong>所需材料：</strong>木方、木板、螺丝、木胶</p>
+                <p><strong>预计时间：</strong>5-6小时</p>
+            </div>
+            
+            <div class="project-card">
+                <h3>🖼️ 木质相框</h3>
+                <span class="difficulty easy">简单</span>
+                <p>精美的装饰品，可以展示自己喜爱的照片。</p>
+                <p><strong>所需材料：</strong>木条、玻璃/亚克力、背板</p>
+                <p><strong>预计时间：</strong>2-3小时</p>
+            </div>
+            
+            <div class="project-card">
+                <h3>🌸 花架</h3>
+                <span class="difficulty medium">中等</span>
+                <p>为阳台增添绿意，实用的多层花架。</p>
+                <p><strong>所需材料：</strong>木方、木板、螺丝</p>
+                <p><strong>预计时间：</strong>6-8小时</p>
+            </div>
+        </div>
+        
+        <!-- 学习建议 -->
+        <div class="section">
+            <h2>💡 学习建议</h2>
+            <div class="tips-box">
+                <h3>给初学者的建议</h3>
+                <ul>
+                    <li><strong>从简单开始</strong>：先做小项目，积累经验和信心</li>
+                    <li><strong>准备充分</strong>：开始前准备好所有工具和材料</li>
+                    <li><strong>仔细测量</strong>：测量两次，切割一次，避免浪费</li>
+                    <li><strong>保持耐心</strong>：木工需要耐心，不要急于求成</li>
+                    <li><strong>注意安全</strong>：安全第一，必要时请家人协助</li>
+                    <li><strong>享受过程</strong>：木工是享受创作的过程，不要有压力</li>
+                </ul>
+            </div>
+            
+            <div class="tips-box">
+                <h3>材料采购建议</h3>
+                <ul>
+                    <li>初学者可从建材市场购买标准尺寸的木板</li>
+                    <li>选择质地较软的木材（如松木）更容易操作</li>
+                    <li>可以请店家帮忙初步切割，减少工作量</li>
+                    <li>利用废旧木材练习，节约成本</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    
+    <footer><p>© 2026 老年人课堂 | 传统手艺，动手乐趣</p></footer>
+</body>
+</html>

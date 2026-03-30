@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康自测 - 老年人课堂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; font-size: 18px; line-height: 1.8; color: #333; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); color: white; padding: 20px 0; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; }
+        .back-btn { color: white; text-decoration: none; font-size: 18px; padding: 10px 20px; border: 2px solid white; border-radius: 5px; }
+        
+        .page-header { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; text-align: center; }
+        .page-header h1 { font-size: 36px; color: #27ae60; margin-bottom: 15px; }
+        
+        .section { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; }
+        .section h2 { font-size: 28px; color: #27ae60; margin-bottom: 25px; border-left: 4px solid #2ecc71; padding-left: 15px; }
+        
+        .test-card { border: 2px solid #eee; border-radius: 10px; padding: 25px; margin: 20px 0; }
+        .test-card h3 { font-size: 22px; color: #333; margin-bottom: 15px; }
+        .test-card p { color: #666; margin-bottom: 20px; }
+        
+        .question { margin: 15px 0; padding: 15px; background: #f9f9f9; border-radius: 8px; }
+        .question p { font-weight: bold; margin-bottom: 10px; }
+        .options label { display: block; padding: 10px; margin: 5px 0; background: white; border-radius: 5px; cursor: pointer; }
+        .options input { margin-right: 10px; }
+        
+        .btn { display: inline-block; background: #27ae60; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none; font-size: 18px; border: none; cursor: pointer; }
+        .btn:hover { background: #1e8449; }
+        
+        .result { padding: 20px; border-radius: 10px; margin-top: 20px; display: none; }
+        .result.low { background: #d5f5e3; border: 2px solid #27ae60; }
+        .result.medium { background: #fdebd0; border: 2px solid #f39c12; }
+        .result.high { background: #fadbd8; border: 2px solid #e74c3c; }
+        
+        .tips { background: #e8f8f0; padding: 20px; border-radius: 10px; margin-top: 20px; }
+        .tips h4 { color: #27ae60; margin-bottom: 10px; }
+        
+        footer { background: #27ae60; color: white; padding: 30px 0; margin-top: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="health.html" class="back-btn">← 返回健康页</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="page-header">
+            <h1>🔬 健康自测工具</h1>
+            <p>简单问答，了解您的健康状况 | 仅供参考，不作为医疗诊断依据</p>
+        </div>
+        
+        <!-- 心血管风险评估 -->
+        <div class="section">
+            <h2>❤️ 心血管风险评估</h2>
+            <div class="test-card">
+                <h3>请回答以下问题</h3>
+                <form id="heartForm">
+                    <div class="question">
+                        <p>1. 您的年龄？</p>
+                        <div class="options">
+                            <label><input type="radio" name="age" value="1"> 50岁以下</label>
+                            <label><input type="radio" name="age" value="2"> 50-60岁</label>
+                            <label><input type="radio" name="age" value="3"> 60-70岁</label>
+                            <label><input type="radio" name="age" value="4"> 70岁以上</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p>2. 您是否有高血压？</p>
+                        <div class="options">
+                            <label><input type="radio" name="pressure" value="1"> 没有</label>
+                            <label><input type="radio" name="pressure" value="2"> 轻度（偶尔偏高）</label>
+                            <label><input type="radio" name="pressure" value="3"> 中度（需要服药控制）</label>
+                            <label><input type="radio" name="pressure" value="4"> 重度（控制不佳）</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p>3. 您是否经常运动？</p>
+                        <div class="options">
+                            <label><input type="radio" name="exercise" value="4"> 每天运动30分钟以上</label>
+                            <label><input type="radio" name="exercise" value="3"> 每周运动3-5次</label>
+                            <label><input type="radio" name="exercise" value="2"> 偶尔运动</label>
+                            <label><input type="radio" name="exercise" value="1"> 几乎不运动</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p>4. 您是否有吸烟习惯？</p>
+                        <div class="options">
+                            <label><input type="radio" name="smoke" value="1"> 从不吸烟</label>
+                            <label><input type="radio" name="smoke" value="2"> 已戒烟</label>
+                            <label><input type="radio" name="smoke" value="3"> 偶尔吸烟</label>
+                            <label><input type="radio" name="smoke" value="4"> 经常吸烟</label>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn" onclick="calculateHeart()">提交评估</button>
+                </form>
+                
+                <div id="heartResult" class="result">
+                    <h4>评估结果</h4>
+                    <p id="heartScore"></p>
+                    <p id="heartAdvice"></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 认知功能评估 -->
+        <div class="section">
+            <h2>🧠 认知功能评估</h2>
+            <div class="test-card">
+                <h3>记忆力与认知能力测试</h3>
+                <form id="brainForm">
+                    <div class="question">
+                        <p>1. 您是否经常忘记最近发生的事情？</p>
+                        <div class="options">
+                            <label><input type="radio" name="memory1" value="1"> 从不</label>
+                            <label><input type="radio" name="memory1" value="2"> 偶尔</label>
+                            <label><input type="radio" name="memory1" value="3"> 经常</label>
+                            <label><input type="radio" name="memory1" value="4"> 总是</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p>2. 您是否经常找不到日常用品（如钥匙、眼镜）？</p>
+                        <div class="options">
+                            <label><input type="radio" name="memory2" value="1"> 从不</label>
+                            <label><input type="radio" name="memory2" value="2"> 偶尔</label>
+                            <label><input type="radio" name="memory2" value="3"> 经常</label>
+                            <label><input type="radio" name="memory2" value="4"> 总是</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p>3. 您是否经常忘记熟人的名字？</p>
+                        <div class="options">
+                            <label><input type="radio" name="memory3" value="1"> 从不</label>
+                            <label><input type="radio" name="memory3" value="2"> 偶尔</label>
+                            <label><input type="radio" name="memory3" value="3"> 经常</label>
+                            <label><input type="radio" name="memory3" value="4"> 总是</label>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn" onclick="calculateBrain()">提交评估</button>
+                </form>
+                
+                <div id="brainResult" class="result">
+                    <h4>评估结果</h4>
+                    <p id="brainScore"></p>
+                    <p id="brainAdvice"></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 骨质疏松风险 -->
+        <div class="section">
+            <h2>🦴 骨质疏松风险</h2>
+            <div class="test-card">
+                <h3>骨质疏松风险评估</h3>
+                <form id="boneForm">
+                    <div class="question">
+                        <p>1. 您的性别？</p>
+                        <div class="options">
+                            <label><input type="radio" name="gender" value="1"> 男性</label>
+                            <label><input type="radio" name="gender" value="2"> 女性</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p>2. 您是否曾经骨折过？</p>
+                        <div class="options">
+                            <label><input type="radio" name="fracture" value="1"> 没有</label>
+                            <label><input type="radio" name="fracture" value="2"> 有，轻微碰撞后</label>
+                            <label><input type="radio" name="fracture" value="3"> 有，多次骨折</label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p>3. 您每天是否摄入奶制品？</p>
+                        <div class="options">
+                            <label><input type="radio" name="dairy" value="3"> 每天</label>
+                            <label><input type="radio" name="dairy" value="2"> 经常</label>
+                            <label><input type="radio" name="dairy" value="1"> 很少或不摄入</label>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn" onclick="calculateBone()">提交评估</button>
+                </form>
+                
+                <div id="boneResult" class="result">
+                    <h4>评估结果</h4>
+                    <p id="boneScore"></p>
+                    <p id="boneAdvice"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tips">
+            <h4>⚠️ 重要提示</h4>
+            <p>以上自测工具仅供参考，不能替代专业医疗诊断。如有健康问题，请及时就医咨询专业医生。</p>
+        </div>
+    </main>
+    
+    <footer><p>© 2026 老年人课堂 | 关注您的健康</p></footer>
+    
+    <script>
+        function calculateHeart() {
+            const form = document.getElementById('heartForm');
+            let score = 0;
+            const inputs = form.querySelectorAll('input:checked');
+            inputs.forEach(input => score += parseInt(input.value));
+            
+            const result = document.getElementById('heartResult');
+            const scoreText = document.getElementById('heartScore');
+            const advice = document.getElementById('heartAdvice');
+            
+            result.style.display = 'block';
+            
+            if (score <= 6) {
+                result.className = 'result low';
+                scoreText.textContent = '风险等级：低风险';
+                advice.textContent = '您的血管健康状况良好，请继续保持健康的生活方式。';
+            } else if (score <= 10) {
+                result.className = 'result medium';
+                scoreText.textContent = '风险等级：中等风险';
+                advice.textContent = '建议您注意饮食健康，增加运动量，定期检查血压。';
+            } else {
+                result.className = 'result high';
+                scoreText.textContent = '风险等级：高风险';
+                advice.textContent = '建议您尽快就医检查，并在医生指导下进行健康管理。';
+            }
+        }
+        
+        function calculateBrain() {
+            const form = document.getElementById('brainForm');
+            let score = 0;
+            const inputs = form.querySelectorAll('input:checked');
+            inputs.forEach(input => score += parseInt(input.value));
+            
+            const result = document.getElementById('brainResult');
+            const scoreText = document.getElementById('brainScore');
+            const advice = document.getElementById('brainAdvice');
+            
+            result.style.display = 'block';
+            
+            if (score <= 4) {
+                result.className = 'result low';
+                scoreText.textContent = '认知状态：良好';
+                advice.textContent = '您的记忆力良好，建议多读书、下棋，保持大脑活跃。';
+            } else if (score <= 8) {
+                result.className = 'result medium';
+                scoreText.textContent = '认知状态：轻度下降';
+                advice.textContent = '建议您多进行脑力活动，如学习新技能、玩益智游戏。';
+            } else {
+                result.className = 'result high';
+                scoreText.textContent = '认知状态：需要关注';
+                advice.textContent = '建议您到医院进行专业认知功能评估。';
+            }
+        }
+        
+        function calculateBone() {
+            const form = document.getElementById('boneForm');
+            let score = 0;
+            const inputs = form.querySelectorAll('input:checked');
+            inputs.forEach(input => score += parseInt(input.value));
+            
+            const result = document.getElementById('boneResult');
+            const scoreText = document.getElementById('boneScore');
+            const advice = document.getElementById('boneAdvice');
+            
+            result.style.display = 'block';
+            
+            if (score <= 4) {
+                result.className = 'result low';
+                scoreText.textContent = '骨质疏松风险：低';
+                advice.textContent = '请继续保持钙质摄入和适量运动。';
+            } else if (score <= 6) {
+                result.className = 'result medium';
+                scoreText.textContent = '骨质疏松风险：中等';
+                advice.textContent = '建议增加钙质和维生素D摄入，进行负重运动。';
+            } else {
+                result.className = 'result high';
+                scoreText.textContent = '骨质疏松风险：高';
+                advice.textContent = '建议进行骨密度检查，并在医生指导下补充钙质。';
+            }
+        }
+    </script>
+</body>
+</html>

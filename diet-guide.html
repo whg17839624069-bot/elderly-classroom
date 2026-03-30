@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康饮食指南 - 老年人课堂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; font-size: 18px; line-height: 1.8; color: #333; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); color: white; padding: 20px 0; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; }
+        .back-btn { color: white; text-decoration: none; font-size: 18px; padding: 10px 20px; border: 2px solid white; border-radius: 5px; }
+        
+        .page-header { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; text-align: center; }
+        .page-header h1 { font-size: 36px; color: #27ae60; margin-bottom: 15px; }
+        
+        .section { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; }
+        .section h2 { font-size: 28px; color: #27ae60; margin-bottom: 25px; border-left: 4px solid #2ecc71; padding-left: 15px; }
+        
+        .nutrition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .nutrition-card { background: #f9f9f9; border-radius: 10px; padding: 20px; text-align: center; }
+        .nutrition-icon { font-size: 48px; margin-bottom: 10px; }
+        .nutrition-card h3 { font-size: 18px; color: #333; margin-bottom: 10px; }
+        .nutrition-card p { color: #666; font-size: 14px; }
+        .nutrition-card .amount { font-size: 24px; color: #27ae60; font-weight: bold; margin: 10px 0; }
+        
+        .food-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .food-item { background: #f9f9f9; padding: 15px; border-radius: 10px; text-align: center; }
+        .food-item.good { border: 2px solid #27ae60; }
+        .food-item.bad { border: 2px solid #e74c3c; }
+        .food-item h4 { font-size: 16px; margin-bottom: 5px; }
+        .food-item p { font-size: 12px; color: #666; }
+        
+        .recipe-card { border: 2px solid #eee; border-radius: 10px; overflow: hidden; margin: 20px 0; }
+        .recipe-header { background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); color: white; padding: 15px 20px; }
+        .recipe-header h3 { font-size: 20px; }
+        .recipe-content { padding: 20px; }
+        .recipe-content h4 { color: #27ae60; margin: 15px 0 10px; }
+        .recipe-content ul { margin-left: 20px; }
+        .recipe-content li { margin: 5px 0; }
+        
+        .tips-box { background: #e8f8f0; border-radius: 10px; padding: 25px; margin: 20px 0; }
+        .tips-box h3 { color: #27ae60; margin-bottom: 15px; }
+        
+        footer { background: #27ae60; color: white; padding: 30px 0; margin-top: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="health.html" class="back-btn">← 返回健康页</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="page-header">
+            <h1>🥗 健康饮食指南</h1>
+            <p>科学饮食，营养均衡 | 为您的健康保驾护航</p>
+        </div>
+        
+        <!-- 营养需求 -->
+        <div class="section">
+            <h2>📊 老年人每日营养需求</h2>
+            <div class="nutrition-grid">
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">🍚</div>
+                    <h3>碳水化合物</h3>
+                    <div class="amount">200-300克</div>
+                    <p>主要来源：米饭、面条、薯类</p>
+                </div>
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">🥩</div>
+                    <h3>蛋白质</h3>
+                    <div class="amount">50-75克</div>
+                    <p>主要来源：鸡蛋、鱼、豆类</p>
+                </div>
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">🥬</div>
+                    <h3>蔬菜</h3>
+                    <div class="amount">300-500克</div>
+                    <p>每日应吃多种颜色蔬菜</p>
+                </div>
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">🍎</div>
+                    <h3>水果</h3>
+                    <div class="amount">200-350克</div>
+                    <p>选择当季新鲜水果</p>
+                </div>
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">🥛</div>
+                    <h3>奶制品</h3>
+                    <div class="amount">300克</div>
+                    <p>补充钙质，预防骨质疏松</p>
+                </div>
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">💧</div>
+                    <h3>饮水</h3>
+                    <div class="amount">1500-2000毫升</div>
+                    <p>少量多次，不要等口渴</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 宜忌食物 -->
+        <div class="section">
+            <h2>✅❌ 宜忌食物推荐</h2>
+            
+            <h3 style="color: #27ae60; margin: 20px 0 15px;">👍 推荐食物</h3>
+            <div class="food-list">
+                <div class="food-item good">
+                    <h4>🥚 鸡蛋</h4>
+                    <p>优质蛋白质来源</p>
+                </div>
+                <div class="food-item good">
+                    <h4>🐟 鱼类</h4>
+                    <p>易消化，富含Omega-3</p>
+                </div>
+                <div class="food-item good">
+                    <h4>🥬 绿叶蔬菜</h4>
+                    <p>富含维生素和膳食纤维</p>
+                </div>
+                <div class="food-item good">
+                    <h4>🫘 豆制品</h4>
+                    <p>植物蛋白，降低胆固醇</p>
+                </div>
+                <div class="food-item good">
+                    <h4>🥜 坚果</h4>
+                    <p>富含不饱和脂肪酸</p>
+                </div>
+                <div class="food-item good">
+                    <h4>🍵 燕麦</h4>
+                    <p>降低血糖，促进消化</p>
+                </div>
+            </div>
+            
+            <h3 style="color: #e74c3c; margin: 30px 0 15px;">👎 少吃食物</h3>
+            <div class="food-list">
+                <div class="food-item bad">
+                    <h4>🍔 油炸食品</h4>
+                    <p>高热量，难消化</p>
+                </div>
+                <div class="food-item bad">
+                    <h4>🧂 腌制食品</h4>
+                    <p>高盐，增加肾脏负担</p>
+                </div>
+                <div class="food-item bad">
+                    <h4>🍬 高糖食品</h4>
+                    <p>升高血糖，增加体重</p>
+                </div>
+                <div class="food-item bad">
+                    <h4>🍖 肥肉</h4>
+                    <p>高脂肪，增加心血管风险</p>
+                </div>
+                <div class="food-item bad">
+                    <h4>🍺 酒精</h4>
+                    <p>损害肝脏，影响睡眠</p>
+                </div>
+                <div class="food-item bad">
+                    <h4>🌶️ 辛辣刺激</h4>
+                    <p>刺激肠胃，影响消化</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 推荐食谱 -->
+        <div class="section">
+            <h2>🍲 一周健康食谱推荐</h2>
+            
+            <div class="recipe-card">
+                <div class="recipe-header"><h3>星期一 · 清淡养胃</h3></div>
+                <div class="recipe-content">
+                    <h4>早餐</h4>
+                    <ul><li>燕麦粥 + 水煮蛋 + 牛奶</li></ul>
+                    <h4>午餐</h4>
+                    <ul><li>米饭 + 清蒸鲈鱼 + 蒜蓉西兰花</li></ul>
+                    <h4>晚餐</h4>
+                    <ul><li>小米粥 + 素炒豆腐 + 凉拌黄瓜</li></ul>
+                </div>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="recipe-header"><h3>星期二 · 营养均衡</h3></div>
+                <div class="recipe-content">
+                    <h4>早餐</h4>
+                    <ul><li>豆浆 + 全麦面包 + 苹果</li></ul>
+                    <h4>午餐</h4>
+                    <ul><li>米饭 + 红烧鸡块 + 清炒菠菜</li></ul>
+                    <h4>晚餐</h4>
+                    <ul><li>面条 + 番茄鸡蛋汤 + 凉拌木耳</li></ul>
+                </div>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="recipe-header"><h3>星期三 · 补钙养骨</h3></div>
+                <div class="recipe-content">
+                    <h4>早餐</h4>
+                    <ul><li>牛奶 + 鸡蛋饼 + 香蕉</li></ul>
+                    <h4>午餐</h4>
+                    <ul><li>米饭 + 糖醋排骨 + 麻婆豆腐</li></ul>
+                    <h4>晚餐</h4>
+                    <ul><li>紫米粥 + 蒸蛋羹 + 炒青菜</li></ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 饮食建议 -->
+        <div class="section">
+            <h2>💡 饮食健康小贴士</h2>
+            <div class="tips-box">
+                <h3>每日饮食原则</h3>
+                <ul>
+                    <li><strong>三餐规律</strong>：早餐要吃好，午餐要吃饱，晚餐要吃少</li>
+                    <li><strong>细嚼慢咽</strong>：每口饭菜咀嚼20次以上，有助消化</li>
+                    <li><strong>少食多餐</strong>：可以在正餐之间加餐水果或坚果</li>
+                    <li><strong>清淡为主</strong>：每天盐摄入不超过6克，油不超过25克</li>
+                    <li><strong>多喝水</strong>：不要等口渴了再喝水，少量多次</li>
+                </ul>
+            </div>
+            
+            <div class="tips-box">
+                <h3>慢性病饮食注意</h3>
+                <ul>
+                    <li><strong>高血压</strong>：低盐饮食，少吃腌制食品</li>
+                    <li><strong>糖尿病</strong>：控制主食量，选择低糖水果</li>
+                    <li><strong>高血脂</strong>：少吃动物脂肪，多吃鱼类</li>
+                    <li><strong>痛风</strong>：少吃海鲜、动物内脏，多喝水</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    
+    <footer><p>© 2026 老年人课堂 | 吃出健康，吃出长寿</p></footer>
+</body>
+</html>

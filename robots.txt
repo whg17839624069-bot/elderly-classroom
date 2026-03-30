@@ -1,0 +1,21 @@
+# 老年人课堂 robots.txt
+
+User-agent: *
+Allow: /
+
+# 站点地图
+Sitemap: https://elderly-classroom.pages.dev/sitemap.xml
+
+# 禁止爬取的路径（如果有）
+# Disallow: /admin/
+# Disallow: /private/
+
+# 允许所有搜索引擎
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /

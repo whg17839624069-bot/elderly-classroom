@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>志愿者招募 - 老年人课堂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部 */
+        header {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 20px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: 2px solid white;
+            border-radius: 5px;
+        }
+        
+        /* 内容区 */
+        .section {
+            background: white;
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            font-size: 28px;
+            color: #ff6b35;
+            margin-bottom: 25px;
+            border-left: 4px solid #f7931e;
+            padding-left: 15px;
+        }
+        
+        /* 招募横幅 */
+        .banner {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .banner p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        
+        .banner-btn {
+            display: inline-block;
+            background: white;
+            color: #ff6b35;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        /* 志愿者类型 */
+        .volunteer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .volunteer-card {
+            padding: 30px;
+            background: #fff8f0;
+            border-radius: 10px;
+            border: 2px solid #ffe0cc;
+        }
+        
+        .volunteer-card:hover {
+            border-color: #ff6b35;
+        }
+        
+        .volunteer-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .volunteer-card h3 {
+            font-size: 22px;
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+        
+        .volunteer-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .volunteer-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .volunteer-card li {
+            padding: 5px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .volunteer-card li::before {
+            content: '✓';
+            color: #ff6b35;
+            margin-right: 8px;
+        }
+        
+        /* 要求列表 */
+        .requirement-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .requirement-list li {
+            padding: 15px 20px;
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .requirement-list .number {
+            background: #ff6b35;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* 收益列表 */
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .benefit-item {
+            text-align: center;
+            padding: 20px;
+            background: #fff8f0;
+            border-radius: 10px;
+        }
+        
+        .benefit-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .benefit-item h4 {
+            font-size: 18px;
+            color: #ff6b35;
+            margin-bottom: 5px;
+        }
+        
+        .benefit-item p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* 申请表单 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: #e55a2b;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .faq-answer {
+            color: #666;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: #ff6b35;
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <!-- 招募横幅 -->
+        <div class="banner">
+            <h1>🤝 志愿者招募</h1>
+            <p>加入我们，用爱心和专业知识服务老年人</p>
+            <a href="#apply" class="banner-btn">立即报名</a>
+        </div>
+        
+        <!-- 志愿者类型 -->
+        <div class="section">
+            <h2>📋 志愿者类型</h2>
+            <div class="volunteer-grid">
+                <div class="volunteer-card">
+                    <div class="volunteer-icon">👨‍🏫</div>
+                    <h3>课程讲师</h3>
+                    <p>录制或直播授课，分享专业知识</p>
+                    <ul>
+                        <li>具备相关专业知识</li>
+                        <li>善于表达和讲解</li>
+                        <li>每月至少2小时</li>
+                    </ul>
+                </div>
+                <div class="volunteer-card">
+                    <div class="volunteer-icon">📝</div>
+                    <h3>内容编辑</h3>
+                    <p>整理课程资料，编写学习文档</p>
+                    <ul>
+                        <li>文字功底扎实</li>
+                        <li>认真细致</li>
+                        <li>每周至少3小时</li>
+                    </ul>
+                </div>
+                <div class="volunteer-card">
+                    <div class="volunteer-icon">🎤</div>
+                    <h3>活动志愿者</h3>
+                    <p>协助组织线下活动，服务老年学员</p>
+                    <ul>
+                        <li>热情耐心</li>
+                        <li>善于沟通</li>
+                        <li>周末有时间</li>
+                    </ul>
+                </div>
+                <div class="volunteer-card">
+                    <div class="volunteer-icon">💻</div>
+                    <h3>技术支持</h3>
+                    <p>协助网站开发，解答技术问题</p>
+                    <ul>
+                        <li>具备技术能力</li>
+                        <li>乐于助人</li>
+                        <li>按需响应</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 基本要求 -->
+        <div class="section">
+            <h2>✅ 基本要求</h2>
+            <ul class="requirement-list">
+                <li>
+                    <span class="number">1</span>
+                    <span>年满18周岁，具备完全民事行为能力</span>
+                </li>
+                <li>
+                    <span class="number">2</span>
+                    <span>热爱公益事业，关爱老年人群</span>
+                </li>
+                <li>
+                    <span class="number">3</span>
+                    <span>具备相应岗位所需的能力和时间</span>
+                </li>
+                <li>
+                    <span class="number">4</span>
+                    <span>能够坚持服务至少3个月</span>
+                </li>
+                <li>
+                    <span class="number">5</span>
+                    <span>遵守团队规章制度，服从工作安排</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 志愿者收益 -->
+        <div class="section">
+            <h2>🎁 志愿者收益</h2>
+            <div class="benefit-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">📜</div>
+                    <h4>志愿证书</h4>
+                    <p>官方认证志愿服务证书</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">⏰</div>
+                    <h4>服务时长</h4>
+                    <p>记录志愿服务时长</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎓</div>
+                    <h4>培训机会</h4>
+                    <p>免费参加相关培训</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">👥</div>
+                    <h4>社交圈子</h4>
+                    <p>结识志同道合的朋友</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 申请表单 -->
+        <div class="section" id="apply">
+            <h2>📝 申请表单</h2>
+            <form>
+                <div class="form-group">
+                    <label>姓名 *</label>
+                    <input type="text" placeholder="请输入您的姓名" required>
+                </div>
+                <div class="form-group">
+                    <label>手机号码 *</label>
+                    <input type="tel" placeholder="请输入您的手机号码" required>
+                </div>
+                <div class="form-group">
+                    <label>电子邮箱</label>
+                    <input type="email" placeholder="请输入您的邮箱地址">
+                </div>
+                <div class="form-group">
+                    <label>所在城市 *</label>
+                    <select required>
+                        <option value="">请选择城市</option>
+                        <option value="beijing">北京</option>
+                        <option value="shanghai">上海</option>
+                        <option value="guangzhou">广州</option>
+                        <option value="shenzhen">深圳</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>申请类型 *</label>
+                    <select required>
+                        <option value="">请选择志愿者类型</option>
+                        <option value="teacher">课程讲师</option>
+                        <option value="editor">内容编辑</option>
+                        <option value="activity">活动志愿者</option>
+                        <option value="tech">技术支持</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>专业领域</label>
+                    <input type="text" placeholder="请描述您的专业领域或特长">
+                </div>
+                <div class="form-group">
+                    <label>个人简介 *</label>
+                    <textarea placeholder="请简单介绍自己，说明为什么想成为志愿者" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">提交申请</button>
+            </form>
+        </div>
+        
+        <!-- 常见问题 -->
+        <div class="section">
+            <h2>❓ 常见问题</h2>
+            <div class="faq-item">
+                <div class="faq-question">Q: 志愿者需要付费吗？</div>
+                <div class="faq-answer">A: 完全免费。这是一个公益项目，志愿者不需要支付任何费用。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 每周需要服务多长时间？</div>
+                <div class="faq-answer">A: 根据不同岗位有所不同，一般每周2-5小时，具体可以协商。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 可以远程参与吗？</div>
+                <div class="faq-answer">A: 可以。大部分岗位支持远程参与，只有活动志愿者需要线下服务。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 如何获得志愿证书？</div>
+                <div class="faq-answer">A: 累计服务满20小时后，可以申请官方认证的志愿证书。</div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>© 2026 老年人课堂 | 让学习伴随晚年</p>
+    </footer>
+</body>
+</html>

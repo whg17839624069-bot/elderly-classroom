@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能手机教程 - 老年人课堂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; font-size: 18px; line-height: 1.8; color: #333; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #00a8e8 0%, #00d4ff 100%); color: white; padding: 20px 0; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; }
+        .back-btn { color: white; text-decoration: none; font-size: 18px; padding: 10px 20px; border: 2px solid white; border-radius: 5px; }
+        
+        .page-header { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; text-align: center; }
+        .page-header h1 { font-size: 36px; color: #00a8e8; margin-bottom: 15px; }
+        
+        .section { background: white; padding: 40px; margin: 30px 0; border-radius: 10px; }
+        .section h2 { font-size: 28px; color: #00a8e8; margin-bottom: 25px; border-left: 4px solid #00d4ff; padding-left: 15px; }
+        
+        .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        
+        .lesson-card { border: 2px solid #eee; border-radius: 10px; overflow: hidden; transition: transform 0.3s; }
+        .lesson-card:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        
+        .lesson-number { background: linear-gradient(135deg, #00a8e8 0%, #00d4ff 100%); color: white; padding: 15px; font-size: 20px; font-weight: bold; }
+        .lesson-content { padding: 20px; }
+        .lesson-content h3 { font-size: 20px; margin-bottom: 10px; }
+        .lesson-content p { color: #666; margin-bottom: 15px; }
+        .lesson-content ul { margin-left: 20px; }
+        .lesson-content li { margin: 8px 0; color: #555; }
+        
+        .step-box { background: #e3f8ff; border-radius: 10px; padding: 25px; margin: 20px 0; }
+        .step-box h3 { color: #00a8e8; margin-bottom: 15px; }
+        .step-list { list-style: none; }
+        .step-list li { padding: 10px 0; border-bottom: 1px dashed #b3e5fc; display: flex; align-items: flex-start; }
+        .step-list li:last-child { border-bottom: none; }
+        .step-num { background: #00a8e8; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; flex-shrink: 0; }
+        
+        .tip-box { background: #fff3e0; border-left: 4px solid #ff9800; padding: 20px; border-radius: 5px; margin: 20px 0; }
+        .tip-box h4 { color: #ff9800; margin-bottom: 10px; }
+        
+        .btn { display: inline-block; background: #00a8e8; color: white; padding: 10px 25px; border-radius: 5px; text-decoration: none; font-size: 16px; }
+        
+        footer { background: #00a8e8; color: white; padding: 30px 0; margin-top: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="smart-elderly.html" class="back-btn">← 返回智能养老</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="page-header">
+            <h1>📱 智能手机使用教程</h1>
+            <p>从零开始，轻松学会使用智能手机 | 一步一步，清晰易懂</p>
+        </div>
+        
+        <!-- 课程大纲 -->
+        <div class="section">
+            <h2>📚 课程大纲</h2>
+            <div class="lesson-grid">
+                <div class="lesson-card">
+                    <div class="lesson-number">第1课</div>
+                    <div class="lesson-content">
+                        <h3>认识智能手机</h3>
+                        <p>了解手机的基本结构和功能</p>
+                        <ul>
+                            <li>手机外观介绍</li>
+                            <li>屏幕和按键</li>
+                            <li>充电和开机</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lesson-card">
+                    <div class="lesson-number">第2课</div>
+                    <div class="lesson-content">
+                        <h3>基本操作</h3>
+                        <p>学会手机的基本使用方法</p>
+                        <ul>
+                            <li>点击和滑动</li>
+                            <li>打开和关闭应用</li>
+                            <li>调节音量和亮度</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lesson-card">
+                    <div class="lesson-number">第3课</div>
+                    <div class="lesson-content">
+                        <h3>打电话和发短信</h3>
+                        <p>与家人朋友保持联系</p>
+                        <ul>
+                            <li>如何拨打电话</li>
+                            <li>接听和挂断</li>
+                            <li>发送短信</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lesson-card">
+                    <div class="lesson-number">第4课</div>
+                    <div class="lesson-content">
+                        <h3>微信使用</h3>
+                        <p>学会用微信聊天和视频</p>
+                        <ul>
+                            <li>添加好友</li>
+                            <li>发送消息</li>
+                            <li>视频通话</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lesson-card">
+                    <div class="lesson-number">第5课</div>
+                    <div class="lesson-content">
+                        <h3>拍照和分享</h3>
+                        <p>记录生活美好瞬间</p>
+                        <ul>
+                            <li>打开相机</li>
+                            <li>拍照技巧</li>
+                            <li>分享照片</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lesson-card">
+                    <div class="lesson-number">第6课</div>
+                    <div class="lesson-content">
+                        <h3>网上购物</h3>
+                        <p>足不出户买到心仪商品</p>
+                        <ul>
+                            <li>购物APP介绍</li>
+                            <li>搜索商品</li>
+                            <li>下单支付</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 详细教程 -->
+        <div class="section">
+            <h2>📖 微信使用详细教程</h2>
+            
+            <div class="step-box">
+                <h3>如何添加好友</h3>
+                <ul class="step-list">
+                    <li><span class="step-num">1</span>打开微信，点击右上角的"+"号</li>
+                    <li><span class="step-num">2</span>选择"添加朋友"</li>
+                    <li><span class="step-num">3</span>输入对方的手机号或微信号</li>
+                    <li><span class="step-num">4</span>点击"搜索"</li>
+                    <li><span class="step-num">5</span>找到对方后，点击"添加到通讯录"</li>
+                    <li><span class="step-num">6</span>发送好友申请，等待对方通过</li>
+                </ul>
+            </div>
+            
+            <div class="step-box">
+                <h3>如何发起视频通话</h3>
+                <ul class="step-list">
+                    <li><span class="step-num">1</span>打开微信，找到要通话的好友</li>
+                    <li><span class="step-num">2</span>点击好友进入聊天界面</li>
+                    <li><span class="step-num">3</span>点击右下角的"+"号</li>
+                    <li><span class="step-num">4</span>选择"视频通话"</li>
+                    <li><span class="step-num">5</span>等待对方接听</li>
+                </ul>
+            </div>
+            
+            <div class="tip-box">
+                <h4>💡 小贴士</h4>
+                <ul>
+                    <li>视频通话需要双方都有网络连接</li>
+                    <li>建议在WiFi环境下进行视频通话，节省流量</li>
+                    <li>如果对方没有接听，可以留言或稍后再试</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 常见问题 -->
+        <div class="section">
+            <h2>❓ 常见问题解答</h2>
+            
+            <div class="step-box">
+                <h3>问题1：手机没电了怎么办？</h3>
+                <ul class="step-list">
+                    <li><span class="step-num">1</span>找到充电器和充电线</li>
+                    <li><span class="step-num">2</span>将充电线插入手机充电口</li>
+                    <li><span class="step-num">3</span>将充电器插入电源插座</li>
+                    <li><span class="step-num">4</span>等待手机显示充电图标</li>
+                </ul>
+            </div>
+            
+            <div class="step-box">
+                <h3>问题2：忘记手机密码怎么办？</h3>
+                <p>请携带手机和购买凭证到手机维修店或联系手机品牌客服寻求帮助。</p>
+            </div>
+            
+            <div class="step-box">
+                <h3>问题3：手机卡顿怎么办？</h3>
+                <ul class="step-list">
+                    <li><span class="step-num">1</span>关闭不常用的应用</li>
+                    <li><span class="step-num">2</span>清理手机存储空间</li>
+                    <li><span class="step-num">3</span>重启手机</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 学习建议 -->
+        <div class="section">
+            <h2>💡 学习建议</h2>
+            <div class="tip-box">
+                <h4>给老年人的学习建议</h4>
+                <ul>
+                    <li><strong>循序渐进</strong>：不要着急，一课一课慢慢学</li>
+                    <li><strong>多加练习</strong>：学完后多操作几次，加深记忆</li>
+                    <li><strong>请教子女</strong>：遇到问题可以请子女帮忙指导</li>
+                    <li><strong>记笔记</strong>：把重要步骤记下来，方便查阅</li>
+                    <li><strong>保持耐心</strong>：学不会没关系，多试几次就会了</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    
+    <footer><p>© 2026 老年人课堂 | 让科技服务生活</p></footer>
+</body>
+</html>

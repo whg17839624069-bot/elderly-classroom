@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海课堂 - 老年人课堂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部 */
+        header {
+            background: linear-gradient(135deg, #1a4b8c 0%, #2196F3 100%);
+            color: white;
+            padding: 20px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: 2px solid white;
+            border-radius: 5px;
+        }
+        
+        /* 城市头部 */
+        .city-header {
+            background: white;
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .city-title {
+            font-size: 42px;
+            color: #1a4b8c;
+            margin-bottom: 15px;
+        }
+        
+        .city-intro {
+            font-size: 18px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 统计数据 */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1a4b8c;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        /* 课程列表 */
+        .section {
+            background: white;
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            font-size: 28px;
+            color: #1a4b8c;
+            margin-bottom: 25px;
+            border-left: 4px solid #2196F3;
+            padding-left: 15px;
+        }
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .course-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        
+        .course-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .course-img {
+            height: 150px;
+            background: linear-gradient(135deg, #1a4b8c 0%, #2196F3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        
+        .course-info {
+            padding: 20px;
+        }
+        
+        .course-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .course-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a4b8c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        /* 活动列表 */
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-date {
+            background: #1a4b8c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .activity-title {
+            font-size: 18px;
+            flex: 1;
+            margin-left: 20px;
+        }
+        
+        .activity-location {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* 名师推荐 */
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .teacher-card {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .teacher-avatar {
+            width: 80px;
+            height: 80px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .teacher-card h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .teacher-card p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: #1a4b8c;
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <!-- 城市介绍 -->
+        <div class="city-header">
+            <h1 class="city-title">🏙️ 上海课堂</h1>
+            <p class="city-intro">
+                上海老年人课堂依托国际大都市的文化资源，为上海老年人提供多元化、高品质的在线学习服务。
+                我们汇聚了上海各领域的专家学者，开设了涵盖艺术修养、健康养生、国际视野等多个领域的精品课程。
+            </p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">68</div>
+                    <div class="stat-label">精品课程</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15,678</div>
+                    <div class="stat-label">注册学员</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">35</div>
+                    <div class="stat-label">优秀教师</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">189</div>
+                    <div class="stat-label">线下活动</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 本地特色课程 -->
+        <div class="section">
+            <h2>🎓 上海特色课程</h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-img">🎭</div>
+                    <div class="course-info">
+                        <h3>沪剧欣赏</h3>
+                        <p>上海地方戏曲艺术</p>
+                        <a href="#" class="btn">学习</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">🏛️</div>
+                    <div class="course-info">
+                        <h3>海派文化</h3>
+                        <p>上海城市文化探秘</p>
+                        <a href="#" class="btn">学习</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">🎵</div>
+                    <div class="course-info">
+                        <h3>爵士乐入门</h3>
+                        <p>感受爵士音乐魅力</p>
+                        <a href="#" class="btn">学习</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">🍜</div>
+                    <div class="course-info">
+                        <h3>本帮菜烹饪</h3>
+                        <p>上海传统美食</p>
+                        <a href="#" class="btn">学习</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 近期活动 -->
+        <div class="section">
+            <h2>📅 近期线下活动</h2>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <span class="activity-date">03/29</span>
+                    <span class="activity-title">外滩历史文化漫步</span>
+                    <span class="activity-location">📍 外滩</span>
+                </li>
+                <li class="activity-item">
+                    <span class="activity-date">04/03</span>
+                    <span class="activity-title">国画艺术鉴赏</span>
+                    <span class="activity-location">📍 上海博物馆</span>
+                </li>
+                <li class="activity-item">
+                    <span class="activity-date">04/10</span>
+                    <span class="activity-title">智能手机摄影技巧</span>
+                    <span class="activity-location">📍 浦东图书馆</span>
+                </li>
+                <li class="activity-item">
+                    <span class="activity-date">04/18</span>
+                    <span class="activity-title">春季养生太极拳</span>
+                    <span class="activity-location">📍 人民公园</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 名师推荐 -->
+        <div class="section">
+            <h2>👨‍🏫 上海名师</h2>
+            <div class="teacher-grid">
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👨</div>
+                    <h4>陈教授</h4>
+                    <p>海派文化研究</p>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👩</div>
+                    <h4>张老师</h4>
+                    <p>沪剧表演艺术</p>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👨</div>
+                    <h4>王老师</h4>
+                    <p>摄影艺术</p>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-avatar">👩</div>
+                    <h4>李老师</h4>
+                    <p>本帮菜烹饪</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>© 2026 上海老年人课堂 | 让学习伴随晚年</p>
+    </footer>
+</body>
+</html>

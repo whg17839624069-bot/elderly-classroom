@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老年人课堂 - 让学习伴随晚年</title>
+    <style>
+        * {
+            margin: 0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        /* 适老化设计：大字体、高对比度 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部导航 */
+        header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        /* 主内容区 */
+        main {
+            padding: 40px 0;
+        }
+        
+        /* 城市选择 */
+        .city-selector {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .city-selector h2 {
+            font-size: 28px;
+            color: #2c5530;
+            margin-bottom: 20px;
+        }
+        
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .city-btn {
+            background: #4a7c59;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .city-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* 课程卡片 */
+        .course-section {
+            margin-bottom: 40px;
+        }
+        
+        .course-section h2 {
+            font-size: 28px;
+            color: #2c5530;
+            margin-bottom: 20px;
+            border-left: 4px solid #4a7c59;
+            padding-left: 15px;
+        }
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .course-img {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+        
+        .course-info {
+            padding: 20px;
+        }
+        
+        .course-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .course-info p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .course-btn {
+            display: inline-block;
+            background: #4a7c59;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+        
+        /* 特色功能区 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .feature {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            font-size: 22px;
+            color: #2c5530;
+            margin-bottom: 10px;
+        }
+        
+        .feature p {
+            color: #666;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: #2c5530;
+            color: white;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 2;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .logo {
+                font-size: 28px;
+            }
+            
+            .city-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">🦉 老年人课堂</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="courses.html">课程</a></li>
+                    <li><a href="health.html">老年健康</a></li>
+                    <li><a href="smart-elderly.html">智能养老</a></li>
+                    <li><a href="woodworking.html">手工技艺</a></li>
+                    <li><a href="#cities">城市</a></li>
+                    <li><a href="about.html">关于</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container">
+        <!-- 城市选择 -->
+        <section class="city-selector" id="cities">
+            <h2>🏘️ 选择您的城市</h2>
+            <div class="city-grid">
+                <button class="city-btn" onclick="location.href='city-beijing.html'">🏛️ 北京</button>
+                <button class="city-btn" onclick="location.href='city-shanghai.html'">🏙️ 上海</button>
+                <button class="city-btn" onclick="location.href='city-guangzhou.html'">🌸 广州</button>
+                <button class="city-btn" onclick="location.href='city-shenzhen.html'">💻 深圳</button>
+                <button class="city-btn" onclick="location.href='city-chengdu.html'">🐼 成都</button>
+                <button class="city-btn" onclick="location.href='city-hangzhou.html'">🍵 杭州</button>
+                <button class="city-btn" onclick="location.href='city-nanjing.html'">🏛️ 南京</button>
+                <button class="city-btn" onclick="location.href='city-wuhan.html'">🌸 武汉</button>
+                <button class="city-btn" onclick="location.href='city-xian.html'">🏛️ 西安</button>
+                <button class="city-btn" onclick="location.href='city-chongqing.html'">⛰️ 重庆</button>
+                <button class="city-btn" onclick="location.href='city-tianjin.html'">🏛️ 天津</button>
+                <button class="city-btn" onclick="location.href='city-suzhou.html'">🏛️ 苏州</button>
+            </div>
+        </section>
+        
+        <!-- 热门课程 -->
+        <section class="course-section" id="courses">
+            <h2>📚 热门课程 <a href="courses.html" style="font-size:16px;color:#4a7c59;float:right;">查看全部 →</a></h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-img">📱</div>
+                    <div class="course-info">
+                        <h3>智能手机使用</h3>
+                        <p>从零开始，轻松学会使用智能手机</p>
+                        <a href="#" class="course-btn">立即学习</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">💪</div>
+                    <div class="course-info">
+                        <h3>健康养生</h3>
+                        <p>太极拳、养生操、中医保健知识</p>
+                        <a href="#" class="course-btn">立即学习</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">🎨</div>
+                    <div class="course-info">
+                        <h3>书画艺术</h3>
+                        <p>书法、国画、诗词欣赏</p>
+                        <a href="#" class="course-btn">立即学习</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">🎵</div>
+                    <div class="course-info">
+                        <h3>音乐舞蹈</h3>
+                        <p>唱歌、乐器、舞蹈入门</p>
+                        <a href="#" class="course-btn">立即学习</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 老年健康板块 -->
+        <section class="course-section">
+            <h2>💪 老年健康 <a href="health.html" style="font-size:16px;color:#27ae60;float:right;">查看全部 →</a></h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-img" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">❤️</div>
+                    <div class="course-info">
+                        <h3>心脑血管健康</h3>
+                        <p>预防心脑血管疾病，保护心脏</p>
+                        <a href="health.html" class="course-btn">了解详情</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img" style="background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);">🦴</div>
+                    <div class="course-info">
+                        <h3>骨骼关节健康</h3>
+                        <p>强健骨骼，预防骨质疏松</p>
+                        <a href="health.html" class="course-btn">了解详情</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">🧠</div>
+                    <div class="course-info">
+                        <h3>大脑健康</h3>
+                        <p>预防认知退化，保持头脑清醒</p>
+                        <a href="health.html" class="course-btn">了解详情</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 智能养老板块 -->
+        <section class="course-section">
+            <h2>🤖 智能养老 <a href="smart-elderly.html" style="font-size:16px;color:#00a8e8;float:right;">查看全部 →</a></h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-img" style="background: linear-gradient(135deg, #00a8e8 0%, #00d4ff 100%);">📱</div>
+                    <div class="course-info">
+                        <h3>智能手机使用</h3>
+                        <p>学会使用智能手机的基本功能</p>
+                        <a href="smart-elderly.html" class="course-btn">开始学习</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">⌚</div>
+                    <div class="course-info">
+                        <h3>智能手表</h3>
+                        <p>健康监测，安全守护</p>
+                        <a href="smart-elderly.html" class="course-btn">开始学习</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img" style="background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);">🏠</div>
+                    <div class="course-info">
+                        <h3>智能家居</h3>
+                        <p>让家更智能、更安全</p>
+                        <a href="smart-elderly.html" class="course-btn">开始学习</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 手工技艺板块 -->
+        <section class="course-section">
+            <h2>🪵 手工技艺 <a href="woodworking.html" style="font-size:16px;color:#8B4513;float:right;">查看全部 →</a></h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-img" style="background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);">🪵</div>
+                    <div class="course-info">
+                        <h3>木工技能入门</h3>
+                        <p>传统手艺，动手创作</p>
+                        <a href="woodworking.html" class="course-btn">开始学习</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img" style="background: linear-gradient(135deg, #A0522D 0%, #CD853F 100%);">🪡</div>
+                    <div class="course-info">
+                        <h3>手工编织</h3>
+                        <p>毛线编织，温暖生活</p>
+                        <a href="courses.html" class="course-btn">开始学习</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img" style="background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);">🏺</div>
+                    <div class="course-info">
+                        <h3>陶艺入门</h3>
+                        <p>泥土的艺术创作</p>
+                        <a href="courses.html" class="course-btn">开始学习</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 特色功能 -->
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon">🎓</div>
+                <h3>专业师资</h3>
+                <p>经验丰富的教师团队，耐心细致的教学方式</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📺</div>
+                <h3>在线学习</h3>
+                <p>随时随地学习，不受时间地点限制</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">👥</div>
+                <h3>社区互动</h3>
+                <p>结识志同道合的朋友，分享学习心得</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💯</div>
+                <h3>完全免费</h3>
+                <p>公益项目，所有课程完全免费</p>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#">项目介绍</a></li>
+                        <li><a href="#">团队成员</a></li>
+                        <li><a href="#">合作伙伴</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>帮助中心</h4>
+                    <ul>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">学习指南</a></li>
+                        <li><a href="#">技术支持</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系方式</h4>
+                    <ul>
+                        <li>📧 contact@elderly-classroom.com</li>
+                        <li>📞 400-XXX-XXXX</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 老年人课堂 | 让学习伴随晚年</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

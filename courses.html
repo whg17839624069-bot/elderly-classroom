@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全部课程 - 老年人课堂</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            color: white;
+            padding: 20px 0;
+        }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; }
+        .back-btn { color: white; text-decoration: none; font-size: 18px; padding: 10px 20px; border: 2px solid white; border-radius: 5px; }
+        
+        .page-title {
+            background: white;
+            padding: 30px 40px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+        .page-title h1 { font-size: 32px; color: #2c5530; margin-bottom: 10px; }
+        .page-title p { color: #666; }
+        
+        .filter-bar {
+            background: white;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #eee;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover { border-color: #4a7c59; color: #4a7c59; }
+        .filter-btn.active { background: #4a7c59; color: white; border-color: #4a7c59; }
+        
+        .course-count { margin-left: auto; color: #666; font-size: 14px; }
+        
+        .course-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .course-card:hover { transform: translateY(-5px); }
+        
+        .course-img {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+        .course-img.tech { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .course-img.health { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .course-img.art { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .course-img.life { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .course-img.hobby { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        
+        .course-info { padding: 20px; }
+        .course-category {
+            display: inline-block;
+            padding: 3px 10px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .course-info h3 { font-size: 18px; margin-bottom: 8px; }
+        .course-info p { color: #666; font-size: 14px; margin-bottom: 15px; }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .course-btn {
+            display: block;
+            background: #4a7c59;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .course-btn:hover { background: #2c5530; }
+        
+        .load-more {
+            text-align: center;
+            padding: 40px 0;
+        }
+        .load-more-btn {
+            background: #4a7c59;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        footer { background: #2c5530; color: white; padding: 30px 0; margin-top: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🦉 老年人课堂</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="page-title">
+            <h1>📚 全部课程</h1>
+            <p>精选适合老年人的优质课程，让学习更简单</p>
+        </div>
+        
+        <div class="filter-bar">
+            <button class="filter-btn active">全部</button>
+            <button class="filter-btn">📱 科技应用</button>
+            <button class="filter-btn">💪 健康养生</button>
+            <button class="filter-btn">🎨 文化艺术</button>
+            <button class="filter-btn">🍳 生活技能</button>
+            <button class="filter-btn">🎯 兴趣爱好</button>
+            <button class="filter-btn">🪵 手工技艺</button>
+            <span class="course-count">共 180+ 门课程</span>
+        </div>
+        
+        <div class="course-list">
+            <!-- 科技应用类 -->
+            <div class="course-card">
+                <div class="course-img tech">📱</div>
+                <div class="course-info">
+                    <span class="course-category">科技应用</span>
+                    <h3>智能手机使用入门</h3>
+                    <p>从零开始学会使用智能手机</p>
+                    <div class="course-meta">
+                        <span>⏱️ 24节课</span>
+                        <span>👥 2,345人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-img tech">💬</div>
+                <div class="course-info">
+                    <span class="course-category">科技应用</span>
+                    <h3>微信使用全攻略</h3>
+                    <p>聊天、视频、朋友圈全掌握</p>
+                    <div class="course-meta">
+                        <span>⏱️ 18节课</span>
+                        <span>👥 3,567人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <!-- 健康养生类 -->
+            <div class="course-card">
+                <div class="course-img health">💪</div>
+                <div class="course-info">
+                    <span class="course-category">健康养生</span>
+                    <h3>太极拳入门</h3>
+                    <p>传统太极，强身健体</p>
+                    <div class="course-meta">
+                        <span>⏱️ 20节课</span>
+                        <span>👥 1,890人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-img health">🏥</div>
+                <div class="course-info">
+                    <span class="course-category">健康养生</span>
+                    <h3>中医养生保健</h3>
+                    <p>传统中医，养生有道</p>
+                    <div class="course-meta">
+                        <span>⏱️ 15节课</span>
+                        <span>👥 2,123人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <!-- 文化艺术类 -->
+            <div class="course-card">
+                <div class="course-img art">🖌️</div>
+                <div class="course-info">
+                    <span class="course-category">文化艺术</span>
+                    <h3>书法入门</h3>
+                    <p>从零开始学习书法</p>
+                    <div class="course-meta">
+                        <span>⏱️ 25节课</span>
+                        <span>👥 1,456人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-img art">🎨</div>
+                <div class="course-info">
+                    <span class="course-category">文化艺术</span>
+                    <h3>国画基础</h3>
+                    <p>水墨丹青，写意人生</p>
+                    <div class="course-meta">
+                        <span>⏱️ 22节课</span>
+                        <span>👥 987人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <!-- 生活技能类 -->
+            <div class="course-card">
+                <div class="course-img life">🍳</div>
+                <div class="course-info">
+                    <span class="course-category">生活技能</span>
+                    <h3>家常菜烹饪</h3>
+                    <p>美味家常菜，营养又健康</p>
+                    <div class="course-meta">
+                        <span>⏱️ 30节课</span>
+                        <span>👥 2,678人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-img life">🌱</div>
+                <div class="course-info">
+                    <span class="course-category">生活技能</span>
+                    <h3>家庭园艺</h3>
+                    <p>阳台种花，生活美好</p>
+                    <div class="course-meta">
+                        <span>⏱️ 16节课</span>
+                        <span>👥 1,234人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <!-- 兴趣爱好类 -->
+            <div class="course-card">
+                <div class="course-img hobby">📷</div>
+                <div class="course-info">
+                    <span class="course-category">兴趣爱好</span>
+                    <h3>手机摄影</h3>
+                    <p>用手机拍出美丽照片</p>
+                    <div class="course-meta">
+                        <span>⏱️ 12节课</span>
+                        <span>👥 1,567人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-img hobby">🎵</div>
+                <div class="course-info">
+                    <span class="course-category">兴趣爱好</span>
+                    <h3>唱歌入门</h3>
+                    <p>科学发声，快乐歌唱</p>
+                    <div class="course-meta">
+                        <span>⏱️ 18节课</span>
+                        <span>👥 2,345人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <!-- 手工技艺类 -->
+            <div class="course-card">
+                <div class="course-img" style="background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);">🪵</div>
+                <div class="course-info">
+                    <span class="course-category">手工技艺</span>
+                    <h3>木工技能入门</h3>
+                    <p>传统手艺，动手乐趣</p>
+                    <div class="course-meta">
+                        <span>⏱️ 15节课</span>
+                        <span>👥 856人学习</span>
+                    </div>
+                </div>
+                <a href="woodworking.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-img" style="background: linear-gradient(135deg, #A0522D 0%, #CD853F 100%);">🪡</div>
+                <div class="course-info">
+                    <span class="course-category">手工技艺</span>
+                    <h3>手工编织</h3>
+                    <p>毛线编织，温暖生活</p>
+                    <div class="course-meta">
+                        <span>⏱️ 12节课</span>
+                        <span>👥 1,234人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-img" style="background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);">🏺</div>
+                <div class="course-info">
+                    <span class="course-category">手工技艺</span>
+                    <h3>陶艺入门</h3>
+                    <p>泥土的艺术创作</p>
+                    <div class="course-meta">
+                        <span>⏱️ 10节课</span>
+                        <span>👥 678人学习</span>
+                    </div>
+                </div>
+                <a href="course.html" class="course-btn">开始学习</a>
+            </div>
+        </div>
+        
+        <div class="load-more">
+            <button class="load-more-btn">加载更多课程</button>
+        </div>
+    </main>
+    
+    <footer><p>© 2026 老年人课堂 | 让学习伴随晚年</p></footer>
+</body>
+</html>
